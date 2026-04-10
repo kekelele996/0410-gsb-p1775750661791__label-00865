@@ -4,6 +4,7 @@ export class ScoreManager {
         this.score = 0;
         this.highScore = parseInt(localStorage.getItem('cyber_highscore')) || 0;
         this.level = 1;
+        this.totalKills = 0;
 
         // Streak System
         this.killHistory = []; // Array of timestamps
@@ -37,6 +38,7 @@ export class ScoreManager {
     registerKill() {
         const now = Date.now();
         this.killHistory.push(now);
+        this.totalKills++;
 
         // Filter old kills (10秒内的击杀)
         this.killHistory = this.killHistory.filter(t => now - t < this.streakTimeWindow);
@@ -62,5 +64,25 @@ export class ScoreManager {
             this.highScore = this.score;
             localStorage.setItem('cyber_highscore', this.highScore);
         }
+    }
+
+    getLeaderboard() {
+        const data = localStorage.getItem('cyber_leaderboard');
+        return data ? JSON.parse(data) : [];
+    }
+
+    saveToLeaderboard(name) {
+        const leaderboard = this.getLeaderboard();
+        leaderboard.push({
+            name: name || '匿名玩家',
+            score: this.score,
+            level: this.level,
+            kills: this.totalKills,
+            date: new Date().toLocaleDateString('zh-CN')
+        });
+        leaderboard.sort((a, b) => b.score - a.score);
+        const top10 = leaderboard.slice(0, 10);
+        localStorage.setItem('cyber_leaderboard', JSON.stringify(top10));
+        return top10;
     }
 }

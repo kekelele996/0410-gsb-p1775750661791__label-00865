@@ -134,7 +134,13 @@ export class Game {
         this.isRunning = false;
         this.audio.stopBGM();
         this.scoreManager.saveHighscore();
-        this.ui.showGameOver(this.scoreManager.score, this.scoreManager.highScore);
+        this.ui.showGameOver(
+            this.scoreManager.score, 
+            this.scoreManager.highScore, 
+            this.scoreManager.level, 
+            this.scoreManager.totalKills,
+            this.scoreManager
+        );
     }
 
     createExplosion(x, y, count, color) {

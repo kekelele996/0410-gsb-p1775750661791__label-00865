@@ -6,6 +6,7 @@ import { Player } from '../entities/Player.js';
 import { EnemyManager } from '../managers/EnemyManager.js';
 import { ScoreManager } from '../managers/ScoreManager.js';
 import { UIManager } from '../managers/UIManager.js';
+import { LeaderboardManager } from '../managers/LeaderboardManager.js';
 import { Particle, Item, BackgroundParticle } from '../entities/Objects.js';
 
 export class Game {
@@ -20,6 +21,7 @@ export class Game {
         this.input = new Input();
         this.audio = new AudioController();
         this.ui = new UIManager();
+        this.leaderboard = new LeaderboardManager();
 
         this.isRunning = false;
         this.isPaused = false;
@@ -85,6 +87,57 @@ export class Game {
              this.togglePause();
              this.reset();
         });
+
+        // 排行榜相关事件
+        document.getElementById('btn-save-score').addEventListener('click', () => this.saveScoreToLeaderboard());
+        document.getElementById('btn-close-leaderboard').addEventListener('click', () => this.ui.hideLeaderboard());
+
+        // 名字输入框回车事件
+        document.getElementById('player-name-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.saveScoreToLeaderboard();
+            }
+        });
+
+        // 添加查看排行榜按钮到开始界面
+        this.addLeaderboardButtonToStart();
+    }
+
+    addLeaderboardButtonToStart() {
+        const startModal = document.getElementById('modal-start').querySelector('.modal-content');
+        const btnGroup = startModal.querySelector('.btn-group');
+        if (!btnGroup) {
+            const newBtnGroup = document.createElement('div');
+            newBtnGroup.className = 'btn-group';
+            newBtnGroup.style.marginTop = '20px';
+
+            const viewLeaderboardBtn = document.createElement('button');
+            viewLeaderboardBtn.id = 'btn-view-leaderboard';
+            viewLeaderboardBtn.className = 'cyber-btn btn-view-leaderboard';
+            viewLeaderboardBtn.innerText = '🏆 排行榜';
+            viewLeaderboardBtn.addEventListener('click', () => {
+                this.ui.showLeaderboard(this.leaderboard.getTopEntries());
+            });
+
+            newBtnGroup.appendChild(viewLeaderboardBtn);
+            startModal.appendChild(newBtnGroup);
+        }
+    }
+
+    saveScoreToLeaderboard() {
+        const nameInput = document.getElementById('player-name-input');
+        const name = nameInput.value.trim() || '匿名玩家';
+
+        this.leaderboard.addEntry(
+            name,
+            this.scoreManager.score,
+            this.scoreManager.level,
+            this.scoreManager.kills
+        );
+
+        // 隐藏输入区域，显示排行榜
+        document.getElementById('name-input-section').classList.add('hidden');
+        this.ui.showLeaderboard(this.leaderboard.getTopEntries());
     }
 
     start() {
@@ -134,7 +187,13 @@ export class Game {
         this.isRunning = false;
         this.audio.stopBGM();
         this.scoreManager.saveHighscore();
-        this.ui.showGameOver(this.scoreManager.score, this.scoreManager.highScore);
+
+        this.ui.showGameOver(
+            this.scoreManager.score,
+            this.scoreManager.highScore,
+            this.scoreManager.level,
+            this.scoreManager.kills
+        );
     }
 
     createExplosion(x, y, count, color) {

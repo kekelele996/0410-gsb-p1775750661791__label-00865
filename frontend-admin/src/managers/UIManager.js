@@ -12,13 +12,21 @@ export class UIManager {
         this.modalStart = document.getElementById('modal-start');
         this.modalPause = document.getElementById('modal-pause');
         this.modalGameOver = document.getElementById('modal-gameover');
+        this.modalLeaderboard = document.getElementById('modal-leaderboard');
 
         this.finalScoreEl = document.getElementById('final-score');
+        this.finalLevelEl = document.getElementById('final-level');
+        this.finalKillsEl = document.getElementById('final-kills');
         this.highScoreEl = document.getElementById('high-score');
+        this.nameInputSection = document.getElementById('name-input-section');
+        this.playerNameInput = document.getElementById('player-name-input');
 
         // Loading
         this.loader = document.getElementById('loader');
         this.progressBar = document.getElementById('progress-bar');
+
+        // Leaderboard
+        this.leaderboardBody = document.getElementById('leaderboard-body');
 
         // 检测设备类型并更新控制提示
         this.updateControlsHint();
@@ -116,10 +124,57 @@ export class UIManager {
         }
     }
 
-    showGameOver(score, highscore) {
+    showGameOver(score, highscore, level, kills) {
         this.finalScoreEl.innerText = score;
+        this.finalLevelEl.innerText = level;
+        this.finalKillsEl.innerText = kills;
         this.highScoreEl.innerText = highscore;
+
+        // 每局结束都显示名字输入框
+        this.nameInputSection.classList.remove('hidden');
+        this.playerNameInput.value = '';
+        setTimeout(() => this.playerNameInput.focus(), 100);
+
         this.modalGameOver.classList.remove('hidden');
+    }
+
+    hideGameOver() {
+        this.modalGameOver.classList.add('hidden');
+    }
+
+    showLeaderboard(entries) {
+        this.leaderboardBody.innerHTML = '';
+
+        if (entries.length === 0) {
+            const row = document.createElement('tr');
+            row.innerHTML = '<td colspan="5" style="color: #666; padding: 30px;">暂无记录</td>';
+            this.leaderboardBody.appendChild(row);
+        } else {
+            entries.forEach((entry, index) => {
+                const row = document.createElement('tr');
+                row.className = `rank-${index + 1}`;
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${this.escapeHtml(entry.name)}</td>
+                    <td class="score-cell">${entry.score}</td>
+                    <td class="level-cell">${entry.level}</td>
+                    <td class="kills-cell">${entry.kills}</td>
+                `;
+                this.leaderboardBody.appendChild(row);
+            });
+        }
+
+        this.modalLeaderboard.classList.remove('hidden');
+    }
+
+    hideLeaderboard() {
+        this.modalLeaderboard.classList.add('hidden');
+    }
+
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
 
     hideStart() {

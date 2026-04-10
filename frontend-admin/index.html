@@ -97,12 +97,51 @@
                     <p>最终分数</p>
                     <h3 id="final-score">0</h3>
                 </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">等级</span>
+                        <span id="final-level" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">击毁敌机</span>
+                        <span id="final-kills" class="stat-value">0</span>
+                    </div>
+                </div>
                 <div class="high-score-box">
                     <p>最高分数: <span id="high-score">0</span></p>
+                </div>
+                <div id="name-input-section" class="name-input-section">
+                    <p class="highscore-notice">🎉 恭喜进入排行榜前十！</p>
+                    <input type="text" id="player-name-input" class="cyber-input" placeholder="输入你的名字" maxlength="12">
+                    <button id="btn-save-score" class="cyber-btn glow">保存战绩</button>
                 </div>
                 <div class="btn-group">
                     <button id="btn-retry" class="cyber-btn large glow">重新挑战</button>
                     <button id="btn-home" class="cyber-btn">返回主页</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-leaderboard" class="modal hidden">
+            <div class="modal-content glass-panel leaderboard-panel">
+                <h2 class="neon-text">🏆 战绩排行榜</h2>
+                <div class="leaderboard-table-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>玩家</th>
+                                <th>分数</th>
+                                <th>等级</th>
+                                <th>击毁</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="btn-group">
+                    <button id="btn-close-leaderboard" class="cyber-btn large">返回</button>
                 </div>
             </div>
         </div>

@@ -562,3 +562,190 @@ body {
     0% { opacity: 0.7; transform: scale(1); }
     100% { opacity: 1; transform: scale(1.05); }
 }
+
+/* --- 游戏结束统计 --- */
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(0, 240, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--neon-blue);
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+/* --- 名字输入 --- */
+.name-input-section {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 8px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.name-input-section.hidden {
+    display: none;
+}
+
+.highscore-notice {
+    color: #ffd700;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+.cyber-input {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--neon-blue);
+    color: white;
+    padding: 10px 15px;
+    font-family: var(--font-main);
+    font-size: 16px;
+    text-align: center;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    width: 200px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.cyber-input:focus {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 10px rgba(208, 0, 255, 0.5);
+}
+
+.cyber-input::placeholder {
+    color: #666;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 排行榜 --- */
+.leaderboard-panel {
+    max-width: 500px;
+    width: 90%;
+}
+
+.leaderboard-table-container {
+    margin: 20px 0;
+    max-height: 350px;
+    overflow-y: auto;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.leaderboard-table th {
+    background: rgba(0, 240, 255, 0.2);
+    color: var(--neon-blue);
+    padding: 12px 8px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    position: sticky;
+    top: 0;
+}
+
+.leaderboard-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.leaderboard-table tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.leaderboard-table tr:hover {
+    background: rgba(0, 240, 255, 0.1);
+}
+
+/* 前三名特殊样式 */
+.leaderboard-table tr.rank-1 td:first-child {
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.leaderboard-table tr.rank-2 td:first-child {
+    color: #c0c0c0;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+}
+
+.leaderboard-table tr.rank-3 td:first-child {
+    color: #cd7f32;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+}
+
+.leaderboard-table .score-cell {
+    color: var(--neon-green);
+    font-weight: bold;
+}
+
+.leaderboard-table .level-cell {
+    color: var(--neon-purple);
+}
+
+.leaderboard-table .kills-cell {
+    color: var(--neon-red);
+}
+
+/* 滚动条样式 */
+.leaderboard-table-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.leaderboard-table-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.leaderboard-table-container::-webkit-scrollbar-thumb {
+    background: var(--neon-blue);
+    border-radius: 3px;
+}
+
+/* 查看排行榜按钮 */
+.btn-view-leaderboard {
+    margin-top: 10px;
+    border-color: var(--neon-purple);
+    color: var(--neon-purple);
+}
+
+.btn-view-leaderboard:hover {
+    background: var(--neon-purple);
+    color: black;
+}

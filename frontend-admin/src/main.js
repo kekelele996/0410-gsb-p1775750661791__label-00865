@@ -2,10 +2,10 @@ import { Game } from './core/Game.js';
 
 window.addEventListener('load', () => {
     // Initialize UI Loader
-    const game = new Game();
+    window.game = new Game();
 
     // Simulate asset loading
     setTimeout(() => {
-        game.ui.hideLoader();
+        window.game.ui.hideLoader();
     }, 1500);
 });

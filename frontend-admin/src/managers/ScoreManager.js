@@ -4,6 +4,7 @@ export class ScoreManager {
         this.score = 0;
         this.highScore = parseInt(localStorage.getItem('cyber_highscore')) || 0;
         this.level = 1;
+        this.kills = 0;
 
         // Streak System
         this.killHistory = []; // Array of timestamps
@@ -35,6 +36,8 @@ export class ScoreManager {
     }
 
     registerKill() {
+        this.kills++;
+
         const now = Date.now();
         this.killHistory.push(now);
 

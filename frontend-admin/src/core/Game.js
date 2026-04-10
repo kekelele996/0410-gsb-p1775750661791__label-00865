@@ -20,6 +20,7 @@ export class Game {
         this.input = new Input();
         this.audio = new AudioController();
         this.ui = new UIManager();
+        this.ui.game = this; // 将游戏实例传递给UI
 
         this.isRunning = false;
         this.isPaused = false;
@@ -134,7 +135,14 @@ export class Game {
         this.isRunning = false;
         this.audio.stopBGM();
         this.scoreManager.saveHighscore();
-        this.ui.showGameOver(this.scoreManager.score, this.scoreManager.highScore);
+        // 显示游戏结束界面，带分数、等级、击毁数和排行榜
+        this.ui.showGameOver(
+            this.scoreManager.score,
+            this.scoreManager.highScore,
+            this.scoreManager.level,
+            this.scoreManager.totalKills,
+            this.scoreManager.getLeaderboard()
+        );
     }
 
     createExplosion(x, y, count, color) {

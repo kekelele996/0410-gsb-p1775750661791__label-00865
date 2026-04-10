@@ -4,6 +4,10 @@ export class ScoreManager {
         this.score = 0;
         this.highScore = parseInt(localStorage.getItem('cyber_highscore')) || 0;
         this.level = 1;
+        this.totalKills = 0; // 总击毁敌机数
+
+        // 排行榜
+        this.leaderboard = JSON.parse(localStorage.getItem('cyber_leaderboard')) || [];
 
         // Streak System
         this.killHistory = []; // Array of timestamps
@@ -35,6 +39,7 @@ export class ScoreManager {
     }
 
     registerKill() {
+        this.totalKills++; // 增加总击毁数
         const now = Date.now();
         this.killHistory.push(now);
 
@@ -62,5 +67,33 @@ export class ScoreManager {
             this.highScore = this.score;
             localStorage.setItem('cyber_highscore', this.highScore);
         }
+    }
+
+    // 保存战绩到排行榜
+    saveRecord(playerName) {
+        const record = {
+            name: playerName || '匿名玩家',
+            score: this.score,
+            level: this.level,
+            kills: this.totalKills,
+            date: new Date().toLocaleDateString('zh-CN')
+        };
+
+        this.leaderboard.push(record);
+        // 按分数排序，只保留前10名
+        this.leaderboard.sort((a, b) => b.score - a.score);
+        this.leaderboard = this.leaderboard.slice(0, 10);
+
+        localStorage.setItem('cyber_leaderboard', JSON.stringify(this.leaderboard));
+        
+        // 同时更新最高分
+        this.saveHighscore();
+        
+        return this.leaderboard;
+    }
+
+    // 获取排行榜
+    getLeaderboard() {
+        return this.leaderboard;
     }
 }

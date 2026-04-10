@@ -13,12 +13,23 @@ export class UIManager {
         this.modalPause = document.getElementById('modal-pause');
         this.modalGameOver = document.getElementById('modal-gameover');
 
-        this.finalScoreEl = document.getElementById('final-score');
+        // Game Over elements
         this.highScoreEl = document.getElementById('high-score');
+        this.finalScoreEl = document.getElementById('final-score');
+        this.finalLevelEl = document.getElementById('final-level');
+        this.finalKillsEl = document.getElementById('final-kills');
+        this.nameInputContainer = document.getElementById('name-input-container');
+        this.playerNameInput = document.getElementById('player-name-input');
+        this.saveRecordBtn = document.getElementById('btn-save-record');
+        this.leaderboardList = document.getElementById('leaderboard-list');
 
         // Loading
         this.loader = document.getElementById('loader');
         this.progressBar = document.getElementById('progress-bar');
+
+        // 游戏引用
+        this.game = null;
+        this.recordSaved = false; // 是否已保存记录
 
         // 检测设备类型并更新控制提示
         this.updateControlsHint();
@@ -116,10 +127,77 @@ export class UIManager {
         }
     }
 
-    showGameOver(score, highscore) {
+    showGameOver(score, highscore, level, kills, leaderboard) {
+        // 兼容旧版调用方式：如果第二个参数不是数字，则重新映射
+        if (typeof highscore !== 'number') {
+            leaderboard = kills;
+            kills = level;
+            level = highscore;
+            highscore = this.game ? this.game.scoreManager.highScore : score;
+        }
+        // 显示战绩
+        this.highScoreEl.innerText = Math.max(score, highscore).toLocaleString();
         this.finalScoreEl.innerText = score;
-        this.highScoreEl.innerText = highscore;
+        this.finalLevelEl.innerText = level;
+        this.finalKillsEl.innerText = kills;
+
+        // 重置状态
+        this.recordSaved = false;
+        this.nameInputContainer.classList.remove('hidden');
+        this.playerNameInput.value = '';
+
+        // 绑定保存按钮事件
+        this.saveRecordBtn.onclick = () => {
+            if (!this.recordSaved && this.game) {
+                const playerName = this.playerNameInput.value.trim();
+                const updatedLeaderboard = this.game.scoreManager.saveRecord(playerName);
+                this.recordSaved = true;
+                this.nameInputContainer.classList.add('hidden');
+                this.renderLeaderboard(updatedLeaderboard);
+            }
+        };
+
+        // 回车键也可以保存
+        this.playerNameInput.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+                this.saveRecordBtn.click();
+            }
+        };
+
+        // 渲染排行榜
+        this.renderLeaderboard(leaderboard);
+
         this.modalGameOver.classList.remove('hidden');
+    }
+
+    renderLeaderboard(leaderboard) {
+        this.leaderboardList.innerHTML = '';
+
+        if (leaderboard.length === 0) {
+            this.leaderboardList.innerHTML = '<div class="no-records">暂无战绩记录</div>';
+            return;
+        }
+
+        leaderboard.forEach((record, index) => {
+            const item = document.createElement('div');
+            item.className = 'leaderboard-item';
+
+            // 排名图标
+            let rankIcon = '';
+            if (index === 0) rankIcon = '🥇';
+            else if (index === 1) rankIcon = '🥈';
+            else if (index === 2) rankIcon = '🥉';
+            else rankIcon = `#${index + 1}`;
+
+            item.innerHTML = `
+                <span class="leaderboard-rank">${rankIcon}</span>
+                <span class="leaderboard-name">${record.name}</span>
+                <span class="leaderboard-score">${record.score.toLocaleString()}</span>
+                <span class="leaderboard-stats">Lv.${record.level} | ${record.kills}击</span>
+            `;
+
+            this.leaderboardList.appendChild(item);
+        });
     }
 
     hideStart() {

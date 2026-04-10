@@ -14,7 +14,13 @@ export class UIManager {
         this.modalGameOver = document.getElementById('modal-gameover');
 
         this.finalScoreEl = document.getElementById('final-score');
+        this.finalLevelEl = document.getElementById('final-level');
+        this.finalKillsEl = document.getElementById('final-kills');
         this.highScoreEl = document.getElementById('high-score');
+        this.playerNameInput = document.getElementById('player-name');
+        this.saveScoreBtn = document.getElementById('btn-save-score');
+        this.leaderboardBody = document.getElementById('leaderboard-body');
+        this.scoreSaved = false;
 
         // Loading
         this.loader = document.getElementById('loader');
@@ -116,10 +122,58 @@ export class UIManager {
         }
     }
 
-    showGameOver(score, highscore) {
+    showGameOver(score, highscore, level, kills, scoreManager) {
         this.finalScoreEl.innerText = score;
+        this.finalLevelEl.innerText = level;
+        this.finalKillsEl.innerText = kills;
         this.highScoreEl.innerText = highscore;
+        this.scoreSaved = false;
+        this.playerNameInput.value = '';
+        this.playerNameInput.disabled = false;
+        this.saveScoreBtn.disabled = false;
+        this.saveScoreBtn.innerText = '保存战绩';
+        
+        this.saveScoreBtn.onclick = () => {
+            if (!this.scoreSaved) {
+                const name = this.playerNameInput.value.trim();
+                scoreManager.saveToLeaderboard(name);
+                this.scoreSaved = true;
+                this.playerNameInput.disabled = true;
+                this.saveScoreBtn.disabled = true;
+                this.saveScoreBtn.innerText = '已保存';
+                this.updateLeaderboard(scoreManager.getLeaderboard());
+            }
+        };
+        
+        this.updateLeaderboard(scoreManager.getLeaderboard());
         this.modalGameOver.classList.remove('hidden');
+    }
+
+    updateLeaderboard(leaderboard) {
+        this.leaderboardBody.innerHTML = '';
+        
+        if (leaderboard.length === 0) {
+            const emptyRow = document.createElement('tr');
+            emptyRow.innerHTML = '<td colspan="5" style="text-align:center;padding:20px;color:#888;">暂无战绩记录</td>';
+            this.leaderboardBody.appendChild(emptyRow);
+            return;
+        }
+        
+        leaderboard.forEach((entry, index) => {
+            const row = document.createElement('tr');
+            if (index === 0) row.className = 'rank-gold';
+            else if (index === 1) row.className = 'rank-silver';
+            else if (index === 2) row.className = 'rank-bronze';
+            
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${entry.name}</td>
+                <td>${entry.score.toLocaleString()}</td>
+                <td>${entry.level}</td>
+                <td>${entry.kills}</td>
+            `;
+            this.leaderboardBody.appendChild(row);
+        });
     }
 
     hideStart() {

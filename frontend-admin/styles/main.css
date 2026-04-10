@@ -562,3 +562,178 @@ body {
     0% { opacity: 0.7; transform: scale(1); }
     100% { opacity: 1; transform: scale(1.05); }
 }
+
+/* --- 战绩统计 --- */
+.final-stats-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-item {
+    background: rgba(0, 240, 255, 0.1);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 8px;
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.stat-item span {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 24px;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* --- 名字输入 --- */
+.name-input-box {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.name-input-box input {
+    flex: 1;
+    max-width: 250px;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid var(--neon-purple);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.name-input-box input:focus {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+}
+
+.name-input-box input::placeholder {
+    color: #666;
+}
+
+.cyber-btn.small {
+    padding: 12px 20px;
+    font-size: 12px;
+}
+
+/* --- 排行榜 --- */
+.leaderboard-container {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(191, 0, 255, 0.3);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.leaderboard-container h3 {
+    text-align: center;
+    color: var(--neon-purple);
+    margin: 0 0 15px 0;
+    text-shadow: 0 0 10px var(--neon-purple);
+    font-size: 18px;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.leaderboard-table th {
+    color: var(--neon-blue);
+    font-weight: bold;
+    background: rgba(0, 240, 255, 0.1);
+    position: sticky;
+    top: 0;
+}
+
+.leaderboard-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.rank-gold {
+    background: rgba(255, 215, 0, 0.15) !important;
+}
+.rank-gold td:first-child {
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ffd700;
+}
+
+.rank-silver {
+    background: rgba(192, 192, 192, 0.15) !important;
+}
+.rank-silver td:first-child {
+    color: #c0c0c0;
+    font-weight: bold;
+    text-shadow: 0 0 5px #c0c0c0;
+}
+
+.rank-bronze {
+    background: rgba(205, 127, 50, 0.15) !important;
+}
+.rank-bronze td:first-child {
+    color: #cd7f32;
+    font-weight: bold;
+    text-shadow: 0 0 5px #cd7f32;
+}
+
+.leaderboard-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.leaderboard-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.leaderboard-container::-webkit-scrollbar-thumb {
+    background: var(--neon-purple);
+    border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+    .final-stats-box {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .name-input-box {
+        flex-direction: column;
+    }
+    
+    .name-input-box input {
+        max-width: none;
+        width: 100%;
+    }
+    
+    .leaderboard-table {
+        font-size: 11px;
+    }
+    
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 8px 4px;
+    }
+}

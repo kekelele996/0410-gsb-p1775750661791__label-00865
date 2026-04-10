@@ -93,13 +93,42 @@
         <div id="modal-gameover" class="modal hidden">
             <div class="modal-content glass-panel">
                 <h2 class="neon-text red">任务失败</h2>
-                <div class="final-score-box">
-                    <p>最终分数</p>
-                    <h3 id="final-score">0</h3>
-                </div>
+                
+                <!-- 战绩数据 -->
                 <div class="high-score-box">
-                    <p>最高分数: <span id="high-score">0</span></p>
+                    <span class="high-score-label">历史最高分:</span>
+                    <span class="high-score-value" id="high-score">0</span>
                 </div>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">最终分数</span>
+                        <span class="stat-value" id="final-score">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">达到等级</span>
+                        <span class="stat-value" id="final-level">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">击毁敌机</span>
+                        <span class="stat-value" id="final-kills">0</span>
+                    </div>
+                </div>
+                
+                <!-- 名字输入 -->
+                <div class="name-input-container" id="name-input-container">
+                    <p>输入名字保存战绩:</p>
+                    <input type="text" id="player-name-input" maxlength="10" placeholder="输入你的名字">
+                    <button id="btn-save-record" class="cyber-btn">保存战绩</button>
+                </div>
+                
+                <!-- 排行榜 -->
+                <div class="leaderboard-container">
+                    <h3 class="leaderboard-title">🏆 战绩排行榜</h3>
+                    <div class="leaderboard-list" id="leaderboard-list">
+                        <!-- 排行榜内容由JS注入 -->
+                    </div>
+                </div>
+                
                 <div class="btn-group">
                     <button id="btn-retry" class="cyber-btn large glow">重新挑战</button>
                     <button id="btn-home" class="cyber-btn">返回主页</button>
